@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ClientMount from "./ClientMount";
 import { Analytics } from "@vercel/analytics/react";
+import SiteFooter from "./components/SiteFooter";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,8 +38,9 @@ export default function RootLayout({
         <link rel="shortcut icon" href="/omni-tool-logo-2.png" />
         <link rel="apple-touch-icon" href="/omni-tool-logo-2.png" />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}>
         <ClientMount>{children}</ClientMount>
+        <SiteFooter />
         <Analytics />
       </body>
     </html>

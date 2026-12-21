@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import Header from "./components/Header";
 import Calculator from "./components/Calculator";
 import NotebookApp from "./components/Notebook";
@@ -13,7 +14,6 @@ import WorldClock from "./components/WorldClock";
 import Dashboard from "./components/Dashboard";
 import Quickmarks from "./components/Quickmarks";
 import BottomQuickMenu from "./components/BottomQuickMenu";
-import DraftWritePromo from "./components/DraftWritePromo";
 import Soundboard from "./components/Soundboard";
 import Memoji from "./components/Memoji";
 import SavingsGrowth from "./components/finance/SavingsGrowth";
@@ -35,13 +35,32 @@ import DietPlan from "./components/DietPlan";
 import ImageConverter from "./components/ImageConverter";
 import ButtonGenerator from "./components/ButtonGenerator";
 import CalendarInviteBuilder from "./components/CalendarInviteBuilder";
+import SocialShareBuilder from "./components/SocialShareBuilder";
 import GradientDesigner from "./components/GradientDesigner";
 import GridFlexSandbox from "./components/GridFlexSandbox";
 import MeasurementConverter from "./components/MeasurementConverter";
+import QuickTable from "./components/QuickTable";
 import type { View } from "./types";
 
 export default function ClientApp({ children }: { children: React.ReactNode }) {
   const [view, setView] = useState<View>("dashboard");
+  const pathname = usePathname();
+  const router = useRouter();
+  const isLegalPage = pathname === "/terms-of-use" || pathname === "/privacy-policy";
+
+  if (isLegalPage) {
+    const setLegalPageView: React.Dispatch<React.SetStateAction<View>> = (nextView) => {
+      setView(nextView);
+      router.push("/");
+    };
+
+    return (
+      <div className="min-h-screen flex flex-col">
+        <Header view={view} setView={setLegalPageView} />
+        <div className="flex-1 flex flex-col">{children}</div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -50,6 +69,7 @@ export default function ClientApp({ children }: { children: React.ReactNode }) {
         <div className="max-w-4xl mx-auto">
           {view === "dashboard" && <Dashboard setView={setView} />}
           {view === "calculator" && <Calculator />}
+          {view === "quicktable" && <QuickTable setView={setView} />}
           {view === "notebook" && <NotebookApp />}
           {view === "flashcards" && <Flashcards />}
           {view === "counter" && <Counter />}
@@ -79,13 +99,13 @@ export default function ClientApp({ children }: { children: React.ReactNode }) {
           {view === "imageconvert" && <ImageConverter />}
           {view === "buttongen" && <ButtonGenerator />}
           {view === "calendarinvite" && <CalendarInviteBuilder />}
+          {view === "socialsharebuilder" && <SocialShareBuilder />}
           {view === "gradientdesigner" && <GradientDesigner />}
           {view === "gridflexsandbox" && <GridFlexSandbox />}
           {view === "measurement" && <MeasurementConverter />}
         </div>
       </main>
       <BottomQuickMenu setView={setView} />
-      <DraftWritePromo />
     </div>
   );
 }

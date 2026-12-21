@@ -32,6 +32,11 @@ export default function Dashboard({ setView }: { setView: React.Dispatch<React.S
             <div className="font-semibold">Notebook</div>
           </button>
 
+          <button onClick={() => setView("quicktable")} className="p-4 border rounded hover:shadow-md flex flex-col items-center gap-2" aria-label="Open Quick Table">
+            <img src="/quick-tables.png" alt="Quick Table" className="w-20 h-20 object-contain" />
+            <div className="font-semibold">Quick Table</div>
+          </button>
+
           <button onClick={() => setView("flashcards")} className="p-4 border rounded hover:shadow-md flex flex-col items-center gap-2" aria-label="Open Flashcards">
             <img src="/flashcards.png" alt="Flashcards" className="w-20 h-20 object-contain" />
             <div className="font-semibold">Flashcards</div>
@@ -200,6 +205,11 @@ export default function Dashboard({ setView }: { setView: React.Dispatch<React.S
           <button onClick={() => setView("calendarinvite")} className="p-4 border rounded hover:shadow-md flex flex-col items-center gap-2" aria-label="Open Calendar Invite Builder">
             <img src="/caleventbuilder.png" alt="Calendar Invite Builder" className="w-20 h-20 object-contain" />
             <div className="font-semibold">Calendar Invite</div>
+          </button>
+
+          <button onClick={() => setView("socialsharebuilder")} className="p-4 border rounded hover:shadow-md flex flex-col items-center gap-2" aria-label="Open Social Share Builder">
+            <img src="/sharebuilder.png" alt="Social Share Builder" className="w-20 h-20 object-contain" />
+            <div className="font-semibold text-center">Social Share Builder</div>
           </button>
 
           <button onClick={() => setView("gradientdesigner")} className="p-4 border rounded hover:shadow-md flex flex-col items-center gap-2" aria-label="Open Gradient Designer">

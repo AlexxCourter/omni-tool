@@ -17,6 +17,7 @@ export interface NoteBook {
 export type View =
   | "dashboard"
   | "calculator"
+  | "quicktable"
   | "notebook"
   | "flashcards"
   | "counter"
@@ -46,6 +47,7 @@ export type View =
   | "imageconvert"
   | "buttongen"
   | "calendarinvite"
+  | "socialsharebuilder"
   | "gridflexsandbox"
   | "measurement"
   | "gradientdesigner";

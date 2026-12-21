@@ -7,6 +7,7 @@ const STORAGE_KEY = "omni_quickselect_v1";
 
 const AVAILABLE: { id: View; label: string; icon?: string; emoji?: string }[] = [
   { id: "calculator", label: "Calculator", icon: "/calculator.png" },
+  { id: "quicktable", label: "Quick Table", icon: "/quick-tables.png" },
   { id: "notebook", label: "Notebook", icon: "/notebook.png" },
   { id: "flashcards", label: "Flashcards", icon: "/flashcards.png" },
   { id: "worldclock", label: "World Clock", icon: "/clock.png" },
@@ -19,6 +20,7 @@ const AVAILABLE: { id: View; label: string; icon?: string; emoji?: string }[] = 
   { id: "backgammon", label: "Backgammon", icon: "/backgammon.png" },
   { id: "wisdomcube", label: "Wisdom Cube", icon: "/wisdomcube.png" },
   { id: "calendarinvite", label: "Calendar Invite", icon: "/caleventbuilder.png" },
+  { id: "socialsharebuilder", label: "Social Share", icon: "/sharebuilder.png" },
 ];
 
 export default function BottomQuickMenu({ setView }: { setView: React.Dispatch<React.SetStateAction<View>> }) {

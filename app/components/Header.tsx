@@ -28,6 +28,7 @@ export default function Header({
           
           <optgroup label="Omni-tools">
             <option value="calculator">Calculator</option>
+            <option value="quicktable">Quick Table</option>
             <option value="counter">Counter</option>
             <option value="notebook">Notebook</option>
             <option value="flashcards">Flashcards</option>
@@ -73,6 +74,7 @@ export default function Header({
           <optgroup label="Web Development">
             <option value="buttongen">Button Generator</option>
             <option value="calendarinvite">Calendar Invite Builder</option>
+            <option value="socialsharebuilder">Social Share Builder</option>
             <option value="gradientdesigner">Gradient Designer</option>
             <option value="gridflexsandbox">Grid/Flex Sandbox</option>
           </optgroup>
