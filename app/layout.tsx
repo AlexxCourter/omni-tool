@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import ClientMount from "./ClientMount";
 import { Analytics } from "@vercel/analytics/react";
@@ -37,6 +38,13 @@ export default function RootLayout({
         <link rel="icon" href="/omni-tool-logo-2.png" />
         <link rel="shortcut icon" href="/omni-tool-logo-2.png" />
         <link rel="apple-touch-icon" href="/omni-tool-logo-2.png" />
+        <Script
+          id="google-adsense"
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6360681506495162"
+          crossOrigin="anonymous"
+          strategy="beforeInteractive"
+        />
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}>
         <ClientMount>{children}</ClientMount>
