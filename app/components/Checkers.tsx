@@ -23,85 +23,85 @@ function inBounds(r: number, c: number) {
   return r >= 0 && r < 8 && c >= 0 && c < 8;
 }
 
+function possibleMoves(board: Piece[][], r: number, c: number, capturesOnly = false) {
+  const piece = board[r][c];
+  if (!piece) return [] as [number, number][];
+
+  const directions = piece.king ? [-1, 1] : piece.color === "red" ? [-1] : [1];
+  const moves: [number, number][] = [];
+
+  for (const direction of directions) {
+    for (const columnDirection of [-1, 1]) {
+      const middleRow = r + direction;
+      const middleColumn = c + columnDirection;
+      const targetRow = r + direction * 2;
+      const targetColumn = c + columnDirection * 2;
+
+      if (
+        inBounds(middleRow, middleColumn) &&
+        inBounds(targetRow, targetColumn) &&
+        board[middleRow][middleColumn] &&
+        board[middleRow][middleColumn]?.color !== piece.color &&
+        !board[targetRow][targetColumn]
+      ) {
+        moves.push([targetRow, targetColumn]);
+      }
+
+      if (!capturesOnly) {
+        const stepRow = r + direction;
+        const stepColumn = c + columnDirection;
+        if (inBounds(stepRow, stepColumn) && !board[stepRow][stepColumn]) {
+          moves.push([stepRow, stepColumn]);
+        }
+      }
+    }
+  }
+
+  return moves;
+}
+
 export default function Checkers() {
   const [board, setBoard] = useState<Piece[][]>(() => initialBoard());
   const [turn, setTurn] = useState<"red" | "black">("red");
   const [selected, setSelected] = useState<[number, number] | null>(null);
-
-  function canMoveFrom(r: number, c: number) {
-    const p = board[r][c];
-    if (!p) return false;
-    return p.color === turn;
-  }
-
-  function possibleMoves(r: number, c: number) {
-    const p = board[r][c];
-    if (!p) return [] as [number, number][];
-    // directions: normal pieces move one way; kings move both directions
-    const dirs = p.king ? [-1, 1] : p.color === "red" ? [-1] : [1];
-    const moves: [number, number][] = [];
-
-    const tryMove = (nr: number, nc: number) => {
-      if (!inBounds(nr, nc)) return;
-      if (!board[nr][nc]) moves.push([nr, nc]);
-    };
-
-    for (const dir of dirs) {
-      tryMove(r + dir, c - 1);
-      tryMove(r + dir, c + 1);
-      // capture checks (jump over opponent)
-      const mr1 = r + dir;
-      const mc1 = c - 1;
-      const tr1 = r + dir * 2;
-      const tc1 = c - 2;
-      if (inBounds(mr1, mc1) && inBounds(tr1, tc1)) {
-        const mid = board[mr1][mc1];
-        if (mid && mid.color !== p.color && !board[tr1][tc1]) moves.push([tr1, tc1]);
-      }
-
-      const mr2 = r + dir;
-      const mc2 = c + 1;
-      const tr2 = r + dir * 2;
-      const tc2 = c + 2;
-      if (inBounds(mr2, mc2) && inBounds(tr2, tc2)) {
-        const mid = board[mr2][mc2];
-        if (mid && mid.color !== p.color && !board[tr2][tc2]) moves.push([tr2, tc2]);
-      }
-    }
-
-    return moves;
-  }
+  const [continuingJump, setContinuingJump] = useState<[number, number] | null>(null);
 
   function handleSquareClick(r: number, c: number) {
     const p = board[r][c];
     if (selected) {
       const [sr, sc] = selected;
-      const moves = possibleMoves(sr, sc).map(([a, b]) => `${a},${b}`);
+      const moves = possibleMoves(board, sr, sc, continuingJump !== null).map(([a, b]) => `${a},${b}`);
       if (moves.includes(`${r},${c}`)) {
-        // perform move
-        setBoard((prev) => {
-          const copy = prev.map((row) => row.slice());
-          copy[r][c] = copy[sr][sc];
-          copy[sr][sc] = null;
-          // check capture
-          if (Math.abs(r - sr) === 2) {
-            const mr = (r + sr) / 2;
-            const mc = (c + sc) / 2;
-            copy[mr][mc] = null;
-          }
-          // promote to king
-          if (
-            copy[r][c] &&
-            ((copy[r][c]!.color === "red" && r === 0) || (copy[r][c]!.color === "black" && r === 7))
-          ) {
-            copy[r][c] = { ...copy[r][c]!, king: true };
-          }
-          return copy;
-        });
+        const nextBoard = board.map((row) => row.slice());
+        nextBoard[r][c] = nextBoard[sr][sc];
+        nextBoard[sr][sc] = null;
+        const isCapture = Math.abs(r - sr) === 2;
+
+        if (isCapture) {
+          nextBoard[(r + sr) / 2][(c + sc) / 2] = null;
+        }
+
+        const movedPiece = nextBoard[r][c];
+        if (movedPiece && ((movedPiece.color === "red" && r === 0) || (movedPiece.color === "black" && r === 7))) {
+          nextBoard[r][c] = { ...movedPiece, king: true };
+        }
+
+        if (isCapture && possibleMoves(nextBoard, r, c, true).length > 0) {
+          setBoard(nextBoard);
+          setSelected([r, c]);
+          setContinuingJump([r, c]);
+          return;
+        }
+
+        setBoard(nextBoard);
         setSelected(null);
+        setContinuingJump(null);
         setTurn((t) => (t === "red" ? "black" : "red"));
         return;
       }
+
+      if (continuingJump) return;
+
       // if clicked own piece, change selection
       if (p && p.color === turn) {
         setSelected([r, c]);
@@ -110,15 +110,22 @@ export default function Checkers() {
       // otherwise clear selection
       setSelected(null);
     } else {
-      if (p && p.color === turn) setSelected([r, c]);
+      if (p && p.color === turn && (!continuingJump || (continuingJump[0] === r && continuingJump[1] === c))) {
+        setSelected([r, c]);
+      }
     }
   }
+
+  const isContinuingJump = continuingJump !== null;
 
   return (
     <div className="p-6">
       <div className="mb-4 flex items-center justify-between">
         <h1 className="text-2xl font-bold">Checkers</h1>
-        <div className="text-sm opacity-80">Turn: {turn === "red" ? "🔴 Red" : "⚫ Black"}</div>
+        <div className="text-sm opacity-80">
+          Turn: {turn === "red" ? "🔴 Red" : "⚫ Black"}
+          {isContinuingJump && <span className="ml-2">— Jump again</span>}
+        </div>
       </div>
 
   <div className="checkers-board grid grid-cols-8 gap-0 border rounded">
@@ -126,7 +133,9 @@ export default function Checkers() {
           row.map((cell, c) => {
             const dark = (r + c) % 2 === 1;
             const isSelected = selected && selected[0] === r && selected[1] === c;
-            const moves = selected ? possibleMoves(selected[0], selected[1]).map(([a, b]) => `${a},${b}`) : [];
+            const moves = selected
+              ? possibleMoves(board, selected[0], selected[1], isContinuingJump).map(([a, b]) => `${a},${b}`)
+              : [];
             const isMoveTarget = moves.includes(`${r},${c}`);
             return (
               <button

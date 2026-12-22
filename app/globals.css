@@ -3,6 +3,7 @@
 /* Global theme variables tuned for a "galaxy / sci-fi" aesthetic.
    Uses bright cyan/blue text on a deep space background. */
 :root {
+  color-scheme: dark;
   --background: #071028; /* deep space navy */
   --foreground: #9be7ff; /* bright light cyan for text */
   --muted: #6ea8bf; /* softer cyan for secondary text */
@@ -24,16 +25,6 @@
 
 /* Keep CSS variables; font variables are provided by layout font imports */
 /* --color-background and other CSS variables are defined above */
-
-@media (prefers-color-scheme: light) {
-  /* Keep the sci-fi palette even in light mode but slightly adjusted */
-  :root {
-    --background: #eaf6ff; /* very light */
-    --foreground: #04293a; /* dark teal text on light */
-    --muted: #356b7a;
-    --card-bg: rgba(2,6,23,0.03);
-  }
-}
 
 body {
   background: var(--background);
@@ -388,23 +379,6 @@ body {
   padding-top: 4px;
 }
 
-/* On light mode prefer a subtle darker tint of the light background */
-@media (prefers-color-scheme: light) {
-  .mini-app-select,
-  .mini-app-select option {
-    background-color: color-mix(in srgb, var(--background) 92%, black 8%);
-    color: var(--foreground);
-  }
-  
-  .mini-app-select optgroup {
-    background-color: color-mix(in srgb, var(--background) 88%, black 12%);
-    color: var(--muted);
-    font-weight: 600;
-    margin-top: 8px;
-    padding-top: 4px;
-  }
-}
-
 /* Bottom quick menu */
 .bottom-quick-menu {
   pointer-events: auto;
@@ -585,16 +559,6 @@ body {
   z-index: 70;
 }
 
-/* Light-theme override so modal stays readable when using a light color-scheme */
-@media (prefers-color-scheme: light) {
-  .promo-modal .promo-card {
-    background: rgba(255,255,255,0.98);
-    color: var(--foreground);
-    border: 1px solid rgba(2,6,23,0.06);
-    box-shadow: 0 8px 20px rgba(2,6,23,0.08);
-  }
-  .promo-backdrop { background: rgba(0,0,0,0.35); }
-}
 .chess-board button { width: 100%; height: 100%; border: none; display:flex; align-items:center; justify-content:center; }
 .chess-board .square-light { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); }
 .chess-board .square-dark { background: linear-gradient(180deg, rgba(2,6,23,0.12), rgba(2,6,23,0.08)); }
