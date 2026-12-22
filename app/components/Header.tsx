@@ -11,18 +11,18 @@ export default function Header({
   setView: React.Dispatch<React.SetStateAction<View>>;
 }) {
   return (
-    <header className="w-full border-b py-3 px-6 flex items-center gap-4">
-      <div className="font-bold text-lg flex items-center gap-2">
+    <header className="w-full border-b py-3 px-3 sm:px-6 flex items-center gap-2 sm:gap-4">
+      <div className="shrink-0 whitespace-nowrap font-bold text-lg flex items-center gap-2">
         <img src="/omni-tool-logo-2.png" alt="OMNI-TOOL logo" className="logo-img" onClick={() => setView("dashboard")} style={{ cursor: "pointer" }} />
-        <span onClick={() => setView("dashboard")} style={{ cursor: "pointer" }}>OMNI-TOOL</span>
+        <span className="whitespace-nowrap" onClick={() => setView("dashboard")} style={{ cursor: "pointer" }}>OMNI-TOOL</span>
       </div>
 
-      <div className="flex-1 flex justify-center">
+      <div className="min-w-0 flex-1 flex justify-center">
         <select
           aria-label="Select mini app"
           value={view}
           onChange={(e) => setView(e.target.value as View)}
-          className="px-3 py-1 border rounded mini-app-select"
+          className="w-full min-w-0 max-w-full px-3 py-1 border rounded mini-app-select sm:w-auto"
         >
           <option value="dashboard">Dashboard</option>
           
@@ -81,7 +81,7 @@ export default function Header({
         </select>
       </div>
 
-      <div className="opacity-60 text-sm">mini-apps</div>
+      <div className="hidden shrink-0 opacity-60 text-sm sm:block">mini-apps</div>
     </header>
   );
 }
