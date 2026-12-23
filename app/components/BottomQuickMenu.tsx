@@ -17,6 +17,7 @@ const AVAILABLE: { id: View; label: string; icon?: string; emoji?: string }[] = 
   { id: "dashboard", label: "Dashboard", icon: "/omnitool.png" },
   { id: "quickmarks", label: "Quickmarks", icon: "/quickmark.png" },
   { id: "soundboard", label: "Soundboard", icon: "/soundboard.png" },
+  { id: "referenceboard", label: "Reference Board", emoji: "🖼️" },
   { id: "backgammon", label: "Backgammon", icon: "/backgammon.png" },
   { id: "wisdomcube", label: "Wisdom Cube", icon: "/wisdomcube.png" },
   { id: "calendarinvite", label: "Calendar Invite", icon: "/caleventbuilder.png" },

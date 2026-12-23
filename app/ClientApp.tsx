@@ -40,6 +40,7 @@ import GradientDesigner from "./components/GradientDesigner";
 import GridFlexSandbox from "./components/GridFlexSandbox";
 import MeasurementConverter from "./components/MeasurementConverter";
 import QuickTable from "./components/QuickTable";
+import ReferenceBoard from "./components/ReferenceBoard";
 import type { View } from "./types";
 
 export default function ClientApp({ children }: { children: React.ReactNode }) {
@@ -66,7 +67,7 @@ export default function ClientApp({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen flex flex-col">
       <Header view={view} setView={setView} />
       <main className="flex-1 p-6">
-        <div className="max-w-4xl mx-auto">
+        <div className={`${view === "referenceboard" ? "max-w-6xl" : "max-w-4xl"} mx-auto`}>
           {view === "dashboard" && <Dashboard setView={setView} />}
           {view === "calculator" && <Calculator />}
           {view === "quicktable" && <QuickTable setView={setView} />}
@@ -90,6 +91,7 @@ export default function ClientApp({ children }: { children: React.ReactNode }) {
           {view === "omniwheel" && <OmniWheel />}
           {view === "colorpicker" && <ColorPicker />}
           {view === "contrast" && <ContrastChecker />}
+          {view === "referenceboard" && <ReferenceBoard />}
           {view === "sketch" && <SketchPad />}
           {view === "gridoverlay" && <GridOverlay />}
           {view === "value" && <ValueChecker />}

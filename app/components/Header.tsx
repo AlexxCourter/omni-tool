@@ -55,6 +55,7 @@ export default function Header({
           <optgroup label="Artist Pack">
             <option value="colorpicker">Color Picker</option>
             <option value="contrast">Contrast Checker</option>
+            <option value="referenceboard">Reference Board</option>
             <option value="sketch">Sketch Pad</option>
             <option value="gridoverlay">Grid Overlay</option>
             <option value="value">Value Checker</option>

@@ -36,6 +36,7 @@ export type View =
   | "omniwheel"
   | "colorpicker"
   | "contrast"
+  | "referenceboard"
   | "sketch"
   | "gridoverlay"
   | "value"

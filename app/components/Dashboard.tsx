@@ -139,6 +139,11 @@ export default function Dashboard({ setView }: { setView: React.Dispatch<React.S
             <div className="font-semibold">Contrast Checker</div>
           </button>
 
+          <button onClick={() => setView("referenceboard")} className="p-4 border rounded hover:shadow-md flex flex-col items-center gap-2" aria-label="Open Reference Board">
+            <div className="flex h-20 w-20 items-center justify-center text-6xl" aria-hidden="true">🖼️</div>
+            <div className="font-semibold">Reference Board</div>
+          </button>
+
           <button onClick={() => setView("sketch")} className="p-4 border rounded hover:shadow-md flex flex-col items-center gap-2" aria-label="Open Sketch Pad">
             <img src="/sketchpad.png" alt="Sketch Pad" className="w-20 h-20 object-contain" />
             <div className="font-semibold">Sketch Pad</div>
