@@ -4,9 +4,11 @@ import Link from "next/link";
 export default function LegalPage({
   title,
   children,
+  showLastUpdated = true,
 }: {
   title: string;
   children: ReactNode;
+  showLastUpdated?: boolean;
 }) {
   return (
     <main className="flex-1 px-6 py-10 sm:py-14">
@@ -18,7 +20,9 @@ export default function LegalPage({
           &larr; Back to Omni-Tool
         </Link>
         <h1 className="mb-2 text-3xl font-bold text-[var(--accent)]">{title}</h1>
-        <p className="mb-8 text-sm text-[var(--muted)]">Last updated: December 21, 2026</p>
+        {showLastUpdated && (
+          <p className="mb-8 text-sm text-[var(--muted)]">Last updated: December 21, 2026</p>
+        )}
         <div className="space-y-7 leading-7">{children}</div>
       </article>
     </main>

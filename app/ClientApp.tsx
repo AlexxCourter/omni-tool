@@ -47,9 +47,14 @@ export default function ClientApp({ children }: { children: React.ReactNode }) {
   const [view, setView] = useState<View>("dashboard");
   const pathname = usePathname();
   const router = useRouter();
-  const isLegalPage = pathname === "/terms-of-use" || pathname === "/privacy-policy";
+  const isStandalonePage = [
+    "/terms-of-use",
+    "/privacy-policy",
+    "/about-us",
+    "/contact",
+  ].includes(pathname);
 
-  if (isLegalPage) {
+  if (isStandalonePage) {
     const setLegalPageView: React.Dispatch<React.SetStateAction<View>> = (nextView) => {
       setView(nextView);
       router.push("/");
